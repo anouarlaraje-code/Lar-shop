@@ -8,8 +8,7 @@ const Slice=createSlice({
         filtrer:"",
         panier:[],
         ajouter:0,
-        somme:0,
-        p:0
+        somme:0
 
     },
     reducers:{
@@ -43,13 +42,13 @@ const Slice=createSlice({
         totale:(state,action)=>{
             state.somme+=action.payload
         },
-        ppn:(state)=>{
-            state.p=state.ajouter
+        supprimer:(state,action)=>{
+            state.panier=state.panier.filter(e=>e.id!=action.payload);
         }
         
     }
 
 
 })
-export const { search ,cat ,pan, incrementer,decrementer,totale,ppn} = Slice.actions;
+export const { search ,cat ,pan, incrementer,decrementer,totale,supprimer} = Slice.actions;
 export default Slice.reducer;
